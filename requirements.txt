@@ -1,0 +1,10 @@
+# Requirements for webhook_receiver.py (Python 3.9+)
+# Install: pip install -r requirements.txt
+
+# Web framework that receives the TradingView webhook alerts
+Flask>=3.1,<4
+
+# Production server (Linux/macOS). Use ONE worker process, because the
+# sentiment cache and duplicate check are kept in memory:
+#   gunicorn -w 1 --threads 4 -b 127.0.0.1:8000 webhook_receiver:app
+gunicorn>=23; sys_platform != "win32"
